@@ -175,11 +175,23 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
 .group + .group{margin-top:clamp(36px,6vw,64px)}
 .group-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
 .group-title h3{font:700 1.2rem/1.2 var(--display)}
-.grid-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
-.grid-v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.grid-h{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:28px 24px}
+.grid-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,260px));justify-content:start;gap:28px 20px}
 .thumb{position:relative;background:var(--panel);border:1px solid var(--line);overflow:hidden}
 .thumb.h{aspect-ratio:16/9}
 .thumb.v{aspect-ratio:9/16}
+.card{display:block;color:inherit;text-decoration:none;min-width:0}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card:hover .cap h3{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.cap .for{font-size:13px;line-height:1.3;color:var(--muted)}
+dialog{border:0;padding:0;margin:auto;width:min(92vw,960px);max-height:92vh;overflow:hidden;background:var(--bg);color:var(--fg);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+dialog.v{width:min(92vw,420px)}
+dialog::backdrop{background:rgba(12,9,9,.78)}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pbar a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.pframe{background:#000}
+.pframe iframe{display:block;width:100%;border:0;aspect-ratio:16/9}
+dialog.v .pframe iframe{aspect-ratio:9/16;max-height:calc(92vh - 56px)}
 .thumb::before{content:"";position:absolute;inset:8%;border:1px dashed var(--line)}
 .play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
 .play svg{width:20px;height:20px;fill:var(--on-accent)}
@@ -202,7 +214,13 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
 .handles{list-style:none;padding:0}
 .handles li{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px dashed var(--line)}
 .handles li:first-child{border-top:1px dashed var(--line)}
-.handles span:first-child{font-weight:600}
+.handles li>span:first-child{font-weight:600}
+.handles li{align-items:center}
+.handles a{color:var(--fg);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;overflow-wrap:anywhere;text-align:right}
+.dc{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.id{font:400 14px/1.2 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.copy{font:600 12px/1 var(--body);padding:7px 12px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.copy:hover{background:var(--fg);color:var(--bg)}
 
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted)}
 
@@ -213,7 +231,8 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
 @media (max-width:760px){
   .formats{grid-template-columns:minmax(0,1fr)}
   .grid-h{grid-template-columns:minmax(0,1fr)}
-  .grid-v{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-v{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(62%,240px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .grid-v>.card{scroll-snap-align:start;animation:none}
 }
 </style>
 </head>
@@ -241,8 +260,8 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
         </p>
         <p class="lede">I'm Krafi, a video editor in Algeria. I cut long-form gaming videos, reels and shorts, paced tight and mixed clean.</p>
         <div class="ctas">
-          <a class="btn primary" href="#work">See the work</a>
-          <a class="btn" href="#contact">Get a quote</a>
+          <a class="btn primary" href="https://www.fiverr.com/s/Emmldb8" target="_blank" rel="noopener">Hire me on Fiverr</a>
+          <a class="btn" href="#work">See the work</a>
         </div>
       </div>
     </section>
@@ -283,66 +302,53 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
     <section class="sec" id="work">
       <div class="sec-head">
         <h2>Selected work</h2>
-        <p class="sec-note">Placeholder titles and durations. Real videos replace these as they are added.</p>
+        <p class="sec-note">Tap a video to watch it.</p>
       </div>
 
       <div class="group">
         <div class="group-title"><h3>Long-form</h3><span class="mono muted">16:9</span></div>
         <div class="grid-h">
-          <article class="card">
+          <a class="card" href="https://drive.google.com/file/d/1UAkMOkJREELs-kmHzY6TQsliwXmw1uah/view" target="_blank" rel="noopener" data-id="1UAkMOkJREELs-kmHzY6TQsliwXmw1uah" data-fmt="h" aria-label="Watch Minecraft Long-Form">
             <div class="thumb h">
-              <span class="tag">Sample</span>
+              <img class="shot" src="https://drive.google.com/thumbnail?id=1UAkMOkJREELs-kmHzY6TQsliwXmw1uah&amp;sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:12:40:00</span>
             </div>
-            <div class="cap"><h3>Clutch moments, ranked session</h3><span class="mono">Long-form · 12:40</span></div>
-          </article>
-          <article class="card">
+            <div class="cap"><h3>Minecraft Long-Form</h3><span class="mono">Long-form · Gaming</span></div>
+          </a>
+          <a class="card" href="https://drive.google.com/file/d/1ngrZbRLFeDsHvdxJn3TaU9-hvrGhspV7/view" target="_blank" rel="noopener" data-id="1ngrZbRLFeDsHvdxJn3TaU9-hvrGhspV7" data-fmt="h" aria-label="Watch League of Legends Long-Form, edited for Frosttybitts">
             <div class="thumb h">
-              <span class="tag">Sample</span>
+              <img class="shot" src="https://drive.google.com/thumbnail?id=1ngrZbRLFeDsHvdxJn3TaU9-hvrGhspV7&amp;sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:09:15:00</span>
             </div>
-            <div class="cap"><h3>Funny fails, squad edition</h3><span class="mono">Long-form · 9:15</span></div>
-          </article>
+            <div class="cap"><h3>League of Legends Long-Form</h3><span class="mono">Long-form · Gaming</span><span class="for">Edited for Frosttybitts</span></div>
+          </a>
         </div>
       </div>
 
       <div class="group">
         <div class="group-title"><h3>Reels and shorts</h3><span class="mono muted">9:16</span></div>
         <div class="grid-v">
-          <article class="card">
+          <a class="card" href="https://drive.google.com/file/d/1Vbp33A_VF02Sg8GHuUimVzFEkAdtjs0g/view" target="_blank" rel="noopener" data-id="1Vbp33A_VF02Sg8GHuUimVzFEkAdtjs0g" data-fmt="v" aria-label="Watch Gaming Reel">
             <div class="thumb v">
-              <span class="tag">Sample</span>
+              <img class="shot" src="https://drive.google.com/thumbnail?id=1Vbp33A_VF02Sg8GHuUimVzFEkAdtjs0g&amp;sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:00:42:00</span>
             </div>
-            <div class="cap"><h3>1v4 clutch, cut to the beat</h3><span class="mono">Reel · 0:42</span></div>
-          </article>
-          <article class="card">
+            <div class="cap"><h3>Gaming Reel</h3><span class="mono">Reel · Gaming</span></div>
+          </a>
+          <a class="card" href="https://drive.google.com/file/d/1RP90KP5Y88zEBO2wgbRMsPwYrI8464Ka/view" target="_blank" rel="noopener" data-id="1RP90KP5Y88zEBO2wgbRMsPwYrI8464Ka" data-fmt="v" aria-label="Watch CR7 vs Messi">
             <div class="thumb v">
-              <span class="tag">Sample</span>
+              <img class="shot" src="https://drive.google.com/thumbnail?id=1RP90KP5Y88zEBO2wgbRMsPwYrI8464Ka&amp;sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:00:35:00</span>
             </div>
-            <div class="cap"><h3>Squad wipe in slow motion</h3><span class="mono">Reel · 0:35</span></div>
-          </article>
-          <article class="card">
+            <div class="cap"><h3>CR7 vs Messi</h3><span class="mono">Short · Football</span></div>
+          </a>
+          <a class="card" href="https://drive.google.com/file/d/1LiCFeWEaeiY_kFxowyZtGXZprfNQuIp5/view" target="_blank" rel="noopener" data-id="1LiCFeWEaeiY_kFxowyZtGXZprfNQuIp5" data-fmt="v" aria-label="Watch UFC Rankings">
             <div class="thumb v">
-              <span class="tag">Sample</span>
+              <img class="shot" src="https://drive.google.com/thumbnail?id=1LiCFeWEaeiY_kFxowyZtGXZprfNQuIp5&amp;sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
               <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:00:24:00</span>
             </div>
-            <div class="cap"><h3>Last-second win</h3><span class="mono">Short · 0:24</span></div>
-          </article>
-          <article class="card">
-            <div class="thumb v">
-              <span class="tag">Sample</span>
-              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="tc">00:00:18:00</span>
-            </div>
-            <div class="cap"><h3>Rage quit compilation</h3><span class="mono">Short · 0:18</span></div>
-          </article>
+            <div class="cap"><h3>UFC Rankings</h3><span class="mono">Short · UFC</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -364,9 +370,10 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
           <p>Tell me the platform, the length you want and a reference you like. I'll reply with how I would cut it.</p>
         </div>
         <ul class="handles">
-          <li><span>TikTok</span><span class="mono muted">Handle to add</span></li>
-          <li><span>Fiverr</span><span class="mono muted">Gig link to add</span></li>
-          <li><span>Discord</span><span class="mono muted">Username to add</span></li>
+          <li><span>Fiverr gig</span><a href="https://www.fiverr.com/s/Emmldb8" target="_blank" rel="noopener">View my gig</a></li>
+          <li><span>Fiverr profile</span><a href="https://www.fiverr.com/krafi_" target="_blank" rel="noopener">fiverr.com/krafi_</a></li>
+          <li><span>TikTok</span><a href="https://www.tiktok.com/@c_xb05" target="_blank" rel="noopener">@c_xb05</a></li>
+          <li><span>Discord</span><span class="dc"><span class="id">rafik2pac</span><button class="copy" type="button" data-copy="rafik2pac">Copy</button></span></li>
         </ul>
       </div>
     </section>
@@ -377,5 +384,39 @@ h2::after{content:"";position:absolute;left:0;bottom:-14px;width:56px;height:4px
     <span>Algeria · Estd 2025</span>
   </footer>
 </div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-copy'),old=b.textContent;
+    function done(t){b.textContent=t;setTimeout(function(){b.textContent=old},1600)}
+    try{navigator.clipboard.writeText(v).then(function(){done('Copied')},function(){done('Select it')})}catch(e){done('Select it')}
+  });
+});
+</script>
+
+<dialog id="player" aria-label="Video player">
+  <div class="pbar"><a id="plink" class="mono" href="#" target="_blank" rel="noopener">Open in Drive</a><button class="copy" id="pclose" type="button">Close</button></div>
+  <div class="pframe" id="pframe"></div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('player');
+  if(!d||!d.showModal)return;
+  var frame=document.getElementById('pframe'),link=document.getElementById('plink');
+  d.addEventListener('close',function(){frame.innerHTML=''});
+  document.getElementById('pclose').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  document.querySelectorAll('a.card[data-id]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
+      e.preventDefault();
+      d.className=a.getAttribute('data-fmt')==='v'?'v':'';
+      frame.innerHTML='<iframe src="https://drive.google.com/file/d/'+a.getAttribute('data-id')+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe>';
+      link.href=a.href;
+      d.showModal();
+    });
+  });
+})();
+</script>
 </body>
 </html>
